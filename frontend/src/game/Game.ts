@@ -337,10 +337,9 @@ export class Game {
     if (!this.egg) return;
     
     const pos = this.egg.position;
-    const r = this.egg.radius;
     
-    if (pos.x < -r || pos.x > this.level.width + r ||
-        pos.y < -r || pos.y > this.level.height + r) {
+    if (pos.x < 0 || pos.x > this.canvas.width ||
+        pos.y < 0 || pos.y > this.canvas.height) {
       this.lose();
     }
   }
