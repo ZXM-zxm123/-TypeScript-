@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鸡蛋画线游戏 - 物理画线</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+    
+    #game-container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+    }
+    
+    #game-canvas {
+      border: 2px solid #333;
+      border-radius: 5px;
+      cursor: crosshair;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+    
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #5a67d8;
+    }
+    
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #333;
+    }
+    
+    .btn-secondary:hover {
+      background: #cbd5e0;
+    }
+    
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: #38a169;
+    }
+    
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+    
+    .level-info {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #667eea;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    
+    .modal-content h2 {
+      margin-bottom: 20px;
+      color: #667eea;
+    }
+    
+    .modal-content p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .instructions {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f7fafc;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div class="level-info">第 <span id="level-num">1</span> 关</div>
+    <canvas id="game-canvas" width="800" height="500"></canvas>
+    <div class="instructions">
+      <strong>游戏说明：</strong>在画布上绘制线条，让鸡蛋（白色圆形）滚向小鸡（黄色圆形）。点击"开始"后鸡蛋会受重力影响开始滚动。
+    </div>
+    <div class="controls">
+      <button id="btn-start" class="btn-primary">开始</button>
+      <button id="btn-reset" class="btn-secondary">重置</button>
+      <button id="btn-clear" class="btn-danger">清除线条</button>
+      <button id="btn-next" class="btn-success" style="display: none;">下一关</button>
+    </div>
+  </div>
+  
+  <!-- 胜利模态框 -->
+  <div id="win-modal" class="modal">
+    <div class="modal-content">
+      <h2>🎉 恭喜通关！</h2>
+      <p>你成功让鸡蛋碰到了小鸡！</p>
+      <button id="btn-next-level" class="btn-primary">下一关</button>
+    </div>
+  </div>
+  
+  <!-- 失败模态框 -->
+  <div id="lose-modal" class="modal">
+    <div class="modal-content">
+      <h2>😢 挑战失败</h2>
+      <p>鸡蛋掉出了画布或没有碰到小鸡。</p>
+      <button id="btn-retry" class="btn-primary">重新尝试</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
